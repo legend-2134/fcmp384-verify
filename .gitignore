@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Third-party upstream clones (fetched on demand via scripts/generate_modarith.sh)
+/upstream/
+
+# Local draft kit (optional — remove this line if you prefer to commit it, or keep local)
+# PUBLISH_KIT.md is intentionally tracked only if desired; kept ignored by default so
+# personal posting instructions do not clutter the public repo.
+/PUBLISH_KIT.md
+
+# Compiled C binaries / objects / OS clutter
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+__pycache__/
+*.pyc

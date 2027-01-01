@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+    "curve-oracle-fuzz",
+    "jamtis383-vectors",
+]
+
+[profile.release]
+opt-level = 3
+overflow-checks = false

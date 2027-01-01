@@ -1,0 +1,53 @@
+Calling ecn_helios383_mul2(0, G, 0, G, &R)...
+curve-oracle-fuzz/csrc/../generated/c/weierstrass_helios383.c:1275:13: runtime error: index -1 out of bounds for type 'signed char [392]'
+=================================================================
+==14==ERROR: AddressSanitizer: stack-buffer-underflow on address 0xffffc79b47ff at pc 0xaaaac316cd88 bp 0xffffc79b4710 sp 0xffffc79b4728
+READ of size 1 at 0xffffc79b47ff thread T0
+    #0 0xaaaac316cd84 in ecn_helios383_mul2 curve-oracle-fuzz/csrc/../generated/c/weierstrass_helios383.c:1275
+    #1 0xaaaac316fa94 in helios_c_mul2 curve-oracle-fuzz/csrc/helios383_c.c:164
+    #2 0xaaaac314cf68 in main findings/repro_modarith_c_mul2_zero_oob.c:16
+    #3 0xffff80487740  (/lib/aarch64-linux-gnu/libc.so.6+0x27740)
+    #4 0xffff80487814 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x27814)
+    #5 0xaaaac314cd2c in _start (/tmp/repro_mul2_oob+0x3cd2c)
+
+Address 0xffffc79b47ff is located in stack of thread T0 at offset 31 in frame
+    #0 0xaaaac316c5e4 in ecn_helios383_mul2 curve-oracle-fuzz/csrc/../generated/c/weierstrass_helios383.c:1262
+
+  This frame has 2 object(s):
+    [32, 424) 'w' (line 1265) <== Memory access at offset 31 underflows this variable
+    [496, 1336) 'W' (line 1264)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-underflow curve-oracle-fuzz/csrc/../generated/c/weierstrass_helios383.c:1275 in ecn_helios383_mul2
+Shadow bytes around the buggy address:
+  0x200ff8f368a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f368b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f368c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f368d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f368e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x200ff8f368f0: 00 00 00 00 00 00 00 00 00 00 00 00 f1 f1 f1[f1]
+  0x200ff8f36900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f36910: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f36920: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x200ff8f36930: 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00
+  0x200ff8f36940: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING
