@@ -1,5 +1,7 @@
 # fcmp384-verify
 
+> **Disclosure:** Built with coding-agent assistance (**Google Antigravity / Gemini**). All math checks, bug reproducers, and Jamtis-383 test vectors are independently verified via a first-principles `num-bigint` oracle, pure Python + OpenSSL (`scripts/verify_jamtis_vectors.py`), and Linux GCC 12.2 ASan + LSan + UBSan.
+
 Standalone differential fuzzing harness for Monero's proposed 383-bit elliptic curves (**Helios-383**, **Selene-383**, **M-383**) and canonical JSON test-vector suite for the **Jamtis-383** addressing protocol draft.
 
 ## Upstream Revisions Verified
